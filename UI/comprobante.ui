@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>950</width>
+    <height>750</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>950</width>
+    <height>750</height>
+   </size>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #f5f7fa;
+}
+QGroupBox {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 15px;
+    background-color: white;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 3px;
+}
+QLabel {
+    color: #374151;
+}
+QLineEdit, QComboBox, QDateEdit, QSpinBox, QTextEdit {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 5px;
+    background-color: white;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, 
+QSpinBox:focus, QTextEdit:focus {
+    border: 1px solid #3b82f6;
+}
+QPushButton {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: bold;
+    min-width: 80px;
+}
+QPushButton:hover {
+    opacity: 0.9;
+}
+QPushButton#btnAgregar {
+    background-color: #10b981;
+    color: white;
+}
+QPushButton#btnRegistrar, #btnGuardar {
+    background-color: #3b82f6;
+    color: white;
+}
+QPushButton#btnLimpiar {
+    background-color: #9ca3af;
+    color: white;
+}
+QPushButton#btnBuscarProducto {
+    background-color: #8b5cf6;
+    color: white;
+}
+QPushButton#btnEnviar {
+    background-color: #f59e0b;
+    color: white;
+}
+QPushButton#btnSalir {
+    background-color: #ef4444;
+    color: white;
+}
+QTextBrowser {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 5px;
+}
+QHeaderView::section {
+    background-color: #e5e7eb;
+    padding: 5px;
+    border: none;
+}</string>
+  </property>
+  <property name="windowTitle">
+   <string>Comprobante de Venta</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="label">
+      <property name="font">
+       <font>
+        <family>Segoe UI</family>
+        <pointsize>24</pointsize>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: #1e40af;</string>
+      </property>
+      <property name="text">
+       <string>COMPROBANTE DE VENTA</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupBox">
+      <property name="title">
+       <string>Datos del Comprobante</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>Cliente*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="cboCliente">
+         <property name="placeholderText">
+          <string>Seleccione cliente</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="label_3">
+         <property name="text">
+          <string>Vendedor*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QComboBox" name="cboEmpleado">
+         <property name="placeholderText">
+          <string>Seleccione vendedor</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_12">
+         <property name="text">
+          <string>Producto*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="txtProducto">
+         <property name="placeholderText">
+          <string>Nombre del producto</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="label_15">
+         <property name="text">
+          <string>Código Producto</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <widget class="QLineEdit" name="txtCodProducto">
+         <property name="placeholderText">
+          <string>Ingrese código</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_4">
+         <property name="text">
+          <string>Precio Unitario (S/)*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="txtPrecio">
+         <property name="placeholderText">
+          <string>0.00</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QLabel" name="label_14">
+         <property name="text">
+          <string>Cantidad*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="3">
+        <widget class="QSpinBox" name="sbCantidad">
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>9999</number>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_5">
+         <property name="text">
+          <string>Fecha*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QDateEdit" name="dteFechaEntrega"/>
+       </item>
+       <item row="3" column="2">
+        <widget class="QLabel" name="label_10">
+         <property name="text">
+          <string>Total (S/)*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="3">
+        <widget class="QLineEdit" name="txtTotal">
+         <property name="placeholderText">
+          <string>0.00</string>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_6">
+         <property name="text">
+          <string>Dirección Entrega</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="txtDireccion">
+         <property name="placeholderText">
+          <string>Ingrese dirección</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="2">
+        <widget class="QLabel" name="label_8">
+         <property name="text">
+          <string>Estado*</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="3">
+        <widget class="QComboBox" name="cboEstadoProducto">
+         <property name="placeholderText">
+          <string>Seleccione estado</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_9">
+         <property name="text">
+          <string>Observaciones</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1" colspan="3">
+        <widget class="QTextEdit" name="txtObservaciones">
+         <property name="placeholderText">
+          <string>Ingrese observaciones...</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0" colspan="2">
+        <widget class="QPushButton" name="btnBuscarProducto">
+         <property name="text">
+          <string>Buscar Producto</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="2">
+        <widget class="QPushButton" name="btnAgregar">
+         <property name="text">
+          <string>Agregar</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="3">
+        <widget class="QPushButton" name="btnLimpiar">
+         <property name="text">
+          <string>Limpiar</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupBox_2">
+      <property name="title">
+       <string>Detalle del Comprobante</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QTextBrowser" name="txtS">
+         <property name="font">
+          <font>
+           <family>Consolas</family>
+           <pointsize>10</pointsize>
+          </font>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRegistrar">
+         <property name="text">
+          <string>Registrar Comprobante</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget" native="true">
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QPushButton" name="btnSalir">
+         <property name="text">
+          <string>Salir</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnGuardar">
+         <property name="text">
+          <string>Exportar</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnEnviar">
+         <property name="text">
+          <string>Enviar</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <tabstops>
+  <tabstop>cboCliente</tabstop>
+  <tabstop>cboEmpleado</tabstop>
+  <tabstop>txtProducto</tabstop>
+  <tabstop>txtCodProducto</tabstop>
+  <tabstop>txtPrecio</tabstop>
+  <tabstop>sbCantidad</tabstop>
+  <tabstop>dteFechaEntrega</tabstop>
+  <tabstop>txtDireccion</tabstop>
+  <tabstop>cboEstadoProducto</tabstop>
+  <tabstop>txtObservaciones</tabstop>
+  <tabstop>btnBuscarProducto</tabstop>
+  <tabstop>btnAgregar</tabstop>
+  <tabstop>btnLimpiar</tabstop>
+  <tabstop>txtS</tabstop>
+  <tabstop>btnRegistrar</tabstop>
+  <tabstop>btnGuardar</tabstop>
+  <tabstop>btnEnviar</tabstop>
+  <tabstop>btnSalir</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,21 @@
+
+            Comprobante de Venta:
+
+            Empresa: DELTRON SAC
+            Cliente: Sebastián Rojas
+            Empleado: Lucía Alejandra Gómez Torres
+            
+            Producto: Samsung Galaxy S23 Ultra 
+            Código: 2001
+
+            Precio Unitario: S/ 4499.00
+            
+            Subtotal: S/ 3812.71
+            
+            IGV (18%): S/ 686.29
+            
+            Total: S/ 4499.00
+            
+            Fecha de Entrega: 2025-04-04
+            Dirección de Envío: Los Olivos
+            

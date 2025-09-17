@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ReporteVentasWindow</class>
+ <widget class="QMainWindow" name="ReporteVentasWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Reporte de Ventas - Fabritech</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+   QMainWindow {
+       background-color: #f8f9fa;
+       font-family: 'Segoe UI', Arial, sans-serif;
+   }
+   
+   QLabel {
+       color: #495057;
+   }
+   
+   QGroupBox {
+       border: 1px solid #dee2e6;
+       border-radius: 5px;
+       margin-top: 10px;
+       padding-top: 15px;
+       background-color: white;
+   }
+   
+   QGroupBox::title {
+       subcontrol-origin: margin;
+       left: 10px;
+       padding: 0 5px;
+       color: #6c757d;
+   }
+   
+   QPushButton {
+       background-color: #007bff;
+       color: white;
+       border: none;
+       padding: 8px 16px;
+       border-radius: 4px;
+       min-width: 100px;
+   }
+   
+   QPushButton:hover {
+       background-color: #0069d9;
+   }
+   
+   QPushButton#pushButtonCerrar {
+       background-color: #6c757d;
+   }
+   
+   QPushButton#pushButtonCerrar:hover {
+       background-color: #5a6268;
+   }
+   
+   QTabWidget::pane {
+       border: 1px solid #dee2e6;
+       border-radius: 0 0 5px 5px;
+       background: white;
+   }
+   
+   QTabBar::tab {
+       background: #e9ecef;
+       border: 1px solid #dee2e6;
+       padding: 8px 16px;
+       border-top-left-radius: 5px;
+       border-top-right-radius: 5px;
+       margin-right: 2px;
+   }
+   
+   QTabBar::tab:selected {
+       background: white;
+       border-bottom-color: white;
+   }
+   
+   QTableView {
+       border: 1px solid #dee2e6;
+       background: white;
+       alternate-background-color: #f8f9fa;
+   }
+   
+   QComboBox, QDateEdit {
+       padding: 5px;
+       border: 1px solid #ced4da;
+       border-radius: 4px;
+       min-width: 120px;
+   }
+   
+   QStatusBar {
+       background-color: #e9ecef;
+       color: #6c757d;
+   }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="labelTitulo">
+      <property name="text">
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:18pt; font-weight:600; color:#343a40;&quot;&gt;REPORTE DE VENTAS&lt;/span&gt;&lt;/p&gt;&lt;p align=&quot;center&quot;&gt;&lt;span style=&quot; font-size:10pt; color:#6c757d;&quot;&gt;Sistema de gestión de ventas de gadgets&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+      <property name="margin">
+       <number>10</number>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupBoxFiltros">
+      <property name="title">
+       <string>Filtros del Reporte</string>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QLabel" name="labelFechaInicio">
+         <property name="text">
+          <string>Fecha Inicio:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDateEdit" name="dateEditInicio">
+         <property name="calendarPopup">
+          <bool>true</bool>
+         </property>
+         <property name="date">
+          <date>
+           <year>2023</year>
+           <month>1</month>
+           <day>1</day>
+          </date>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="labelFechaFin">
+         <property name="text">
+          <string>Fecha Fin:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QDateEdit" name="dateEditFin">
+         <property name="calendarPopup">
+          <bool>true</bool>
+         </property>
+         <property name="date">
+          <date>
+           <year>2023</year>
+           <month>12</month>
+           <day>31</day>
+          </date>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBoxTipoReporte">
+         <item>
+          <property name="text">
+           <string>Ventas por Producto</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Ventas por Vendedor</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Ventas por Categoría</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Resumen General</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonGenerar">
+         <property name="text">
+          <string>Generar</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>:/icons/chart-line</normaloff>:/icons/chart-line</iconset>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>1</number>
+      </property>
+      <widget class="QWidget" name="tabResumen">
+       <attribute name="title">
+        <string>Resumen</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QTableView" name="tableViewResumen"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelTotalVentas">
+          <property name="text">
+           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Total Ventas: &lt;/span&gt;&lt;span style=&quot; font-weight:600; color:#28a745;&quot;&gt;$0.00&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight</set>
+          </property>
+          <property name="margin">
+           <number>10</number>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabDetalle">
+       <attribute name="title">
+        <string>Detalle</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <widget class="QTableView" name="tableViewDetalle"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabGraficos">
+       <attribute name="title">
+        <string>Gráficos</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <widget class="QGraphicsView" name="graphicsViewChart">
+          <property name="styleSheet">
+           <string notr="true">background-color: white; border: 1px solid #dee2e6;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QLabel" name="labelTipoGrafico">
+            <property name="text">
+             <string>Tipo de gráfico:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboBoxTipoGrafico">
+            <item>
+             <property name="text">
+              <string>Barras</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Pastel</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Líneas</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QPushButton" name="pushButtonExportarPDF">
+        <property name="text">
+         <string>PDF</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>:/icons/file-pdf</normaloff>:/icons/file-pdf</iconset>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButtonExportarExcel">
+        <property name="text">
+         <string>Excel</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>:/icons/file-excel</normaloff>:/icons/file-excel</iconset>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButtonCerrar">
+        <property name="text">
+         <string>Cerrar</string>
+        </property>
+        <property name="icon">
+         <iconset>
+          <normaloff>:/icons/times</normaloff>:/icons/times</iconset>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+   <property name="styleSheet">
+    <string notr="true">border-top: 1px solid #dee2e6;</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

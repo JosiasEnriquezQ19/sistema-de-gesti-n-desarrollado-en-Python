@@ -1,0 +1,12 @@
+COMPROBANTE DE PAGO
+========================================
+Cant  Producto                  P.Unit     Subtotal  
+----------------------------------------
+1     Logitech MX Keys Mini -   0.90       0.90      
+========================================
+
+Subtotal: S/. 349.90
+IGV (18%): S/. 62.98
+TOTAL A PAGAR: S/. 412.88
+========================================
+¡Gracias por su compra!
